@@ -16,11 +16,23 @@ def top_three(freq_table: dict) -> list[int]:
     tk = dict(sorted(freq_table.items(), key=lambda item: item[1]))
     return list(tk.keys())[-3:]
 
+def bottom_three(freq_table: dict) -> list[int]:
+    tk = dict(sorted(freq_table.items(), key=lambda item: item[1]))
+    return list(tk.keys())[:4]
+
 if __name__ == "__main__":
     x = pull_data("input.txt")
     d = count_freq(x)
-    t = top_three(d)
+    t = top_three(d) # part 1 answer
     ans = 1
     for v in t:
         ans *= int(v)
-    print(ans)
+    # print(ans)
+
+    b = bottom_three(d)
+    print(b)
+    ans_2 = 1
+    for v in b:
+        if v != '':
+            ans_2 *= int(v)
+    print(ans_2)
